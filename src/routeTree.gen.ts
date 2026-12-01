@@ -24,6 +24,7 @@ import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
 import { Route as AppDepensesRouteImport } from './routes/_app.depenses'
 import { Route as AppEcommerceRouteImport } from './routes/_app.ecommerce'
 import { Route as AppEquipeRouteImport } from './routes/_app.equipe'
+import { Route as AppInventaireRouteImport } from './routes/_app.inventaire'
 import { Route as AppParametresRouteImport } from './routes/_app.parametres'
 import { Route as AppParrainageRouteImport } from './routes/_app.parrainage'
 import { Route as AppProduitsRouteImport } from './routes/_app.produits'
@@ -125,6 +126,11 @@ const AppEcommerceRoute = AppEcommerceRouteImport.update({
 const AppEquipeRoute = AppEquipeRouteImport.update({
   id: '/equipe',
   path: '/equipe',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppInventaireRoute = AppInventaireRouteImport.update({
+  id: '/inventaire',
+  path: '/inventaire',
   getParentRoute: () => AppRoute,
 } as any)
 const AppParametresRoute = AppParametresRouteImport.update({
@@ -285,6 +291,7 @@ export interface FileRoutesByFullPath {
   '/depenses': typeof AppDepensesRoute
   '/ecommerce': typeof AppEcommerceRoute
   '/equipe': typeof AppEquipeRoute
+  '/inventaire': typeof AppInventaireRoute
   '/parametres': typeof AppParametresRoute
   '/parrainage': typeof AppParrainageRoute
   '/produits': typeof AppProduitsRoute
@@ -328,6 +335,7 @@ export interface FileRoutesByTo {
   '/depenses': typeof AppDepensesRoute
   '/ecommerce': typeof AppEcommerceRoute
   '/equipe': typeof AppEquipeRoute
+  '/inventaire': typeof AppInventaireRoute
   '/parametres': typeof AppParametresRoute
   '/parrainage': typeof AppParrainageRoute
   '/produits': typeof AppProduitsRoute
@@ -373,6 +381,7 @@ export interface FileRoutesById {
   '/_app/depenses': typeof AppDepensesRoute
   '/_app/ecommerce': typeof AppEcommerceRoute
   '/_app/equipe': typeof AppEquipeRoute
+  '/_app/inventaire': typeof AppInventaireRoute
   '/_app/parametres': typeof AppParametresRoute
   '/_app/parrainage': typeof AppParrainageRoute
   '/_app/produits': typeof AppProduitsRoute
@@ -419,6 +428,7 @@ export interface FileRouteTypes {
     | '/depenses'
     | '/ecommerce'
     | '/equipe'
+    | '/inventaire'
     | '/parametres'
     | '/parrainage'
     | '/produits'
@@ -462,6 +472,7 @@ export interface FileRouteTypes {
     | '/depenses'
     | '/ecommerce'
     | '/equipe'
+    | '/inventaire'
     | '/parametres'
     | '/parrainage'
     | '/produits'
@@ -506,6 +517,7 @@ export interface FileRouteTypes {
     | '/_app/depenses'
     | '/_app/ecommerce'
     | '/_app/equipe'
+    | '/_app/inventaire'
     | '/_app/parametres'
     | '/_app/parrainage'
     | '/_app/produits'
@@ -660,6 +672,13 @@ declare module '@tanstack/react-router' {
       path: '/equipe'
       fullPath: '/equipe'
       preLoaderRoute: typeof AppEquipeRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/inventaire': {
+      id: '/_app/inventaire'
+      path: '/inventaire'
+      fullPath: '/inventaire'
+      preLoaderRoute: typeof AppInventaireRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/parametres': {
@@ -893,6 +912,7 @@ interface AppRouteChildren {
   AppDepensesRoute: typeof AppDepensesRoute
   AppEcommerceRoute: typeof AppEcommerceRoute
   AppEquipeRoute: typeof AppEquipeRoute
+  AppInventaireRoute: typeof AppInventaireRoute
   AppParametresRoute: typeof AppParametresRoute
   AppParrainageRoute: typeof AppParrainageRoute
   AppProduitsRoute: typeof AppProduitsRoute
@@ -910,6 +930,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppDepensesRoute: AppDepensesRoute,
   AppEcommerceRoute: AppEcommerceRoute,
   AppEquipeRoute: AppEquipeRoute,
+  AppInventaireRoute: AppInventaireRoute,
   AppParametresRoute: AppParametresRoute,
   AppParrainageRoute: AppParrainageRoute,
   AppProduitsRoute: AppProduitsRoute,

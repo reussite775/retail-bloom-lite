@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, useLocation, useNavigate } from "@tansta
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useEffect, useState } from "react";
-import { BarChart3, BookUser, Receipt, Boxes, Crown, CloudOff, History, RefreshCw, UserCog, Clock, CreditCard, Lock, LogOut, Settings, ShoppingCart, Store , Lightbulb, Truck, Gift, Menu, Globe, Home, FileText, Users } from "lucide-react";
+import { BarChart3, BookUser, Receipt, Boxes, Crown, CloudOff, History, RefreshCw, UserCog, Clock, CreditCard, Lock, LogOut, Settings, ShoppingCart, Store , Lightbulb, Truck, Gift, Menu, Globe, Home, FileText, Users, ClipboardList } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { supabase } from "@/integrations/supabase/client";
@@ -21,6 +21,7 @@ const nav = [
   { to: "/caisse", label: "Caisse", icon: ShoppingCart, admin: false },
   { to: "/ventes", label: "Historique des ventes", icon: History, admin: true },
   { to: "/produits", label: "Produits & stocks", icon: Boxes, admin: true },
+  { to: "/inventaire", label: "Inventaire", icon: ClipboardList, admin: true },
   { to: "/credits", label: "Carnet de crédits", icon: BookUser, admin: false },
   { to: "/commandes", label: "Commandes en ligne", icon: Truck, admin: false, online: true },
   { to: "/depenses", label: "Dépenses", icon: Receipt, admin: true },

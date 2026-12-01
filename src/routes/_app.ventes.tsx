@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { useRole } from "@/lib/role";
 import { useState } from "react";
 import { ChevronDown, Receipt, Search, TrendingUp, Wallet, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -36,13 +39,31 @@ function Sales() {
   const [period, setPeriod] = useState<Period>("today");
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<string | null>(null);
+  const qc = useQueryClient();
+  const { isAdmin } = useRole();
+  const ret = useMutation({
+    mutationFn: async (a: { id: string; quantity: number; restock: boolean; reason: string }) => {
+      const { error } = await supabase.rpc("return_sale_item", { _sale_item: a.id, _quantity: a.quantity, _restock: a.restock, _reason: a.reason });
+      if (error) throw error;
+    },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["sales"] }); qc.invalidateQueries({ queryKey: ["products"] }); qc.invalidateQueries({ queryKey: ["catalog-options"] }); toast.success("Retour enregistré"); },
+    onError: (e: Error) => toast.error(e.message),
+  });
+  const askReturn = (id: string, name: string, left: number) => {
+    const q = Number(prompt(`Quantité retournée pour ${name} (max ${left}) :`, "1"));
+    if (!Number.isInteger(q) || q <= 0 || q > left) { if (q) toast.error("Quantité invalide"); return; }
+    const reason = (prompt("Motif du retour :", "Retour client") ?? "").trim();
+    if (!reason) return;
+    const restock = confirm("Remettre l’article en stock ?\nOK = oui, Annuler = article abîmé (non remis en stock)");
+    ret.mutate({ id, quantity: q, restock, reason });
+  };
 
   const { data = [], isLoading } = useQuery({
     queryKey: ["sales", "history", period],
     queryFn: async () => {
       let query = supabase
         .from("sales")
-        .select("*, customers(name), sale_items(product_name, quantity, unit_price, unit_cost)")
+        .select("*, customers(name), sale_items(id, returned_quantity, product_name, quantity, unit_price, unit_cost)")
         .order("created_at", { ascending: false })
         .limit(1000);
       const s = since(period);
@@ -134,7 +155,10 @@ function Sales() {
                     {s.sale_items.map((i, k) => (
                       <div key={k} className="flex justify-between py-1">
                         <span>{i.quantity} × {i.product_name}</span>
-                        <span className="tabular">{money(i.quantity * Number(i.unit_price))}</span>
+                        <span className="flex items-center gap-2 tabular">{money(i.quantity * Number(i.unit_price))}
+                          {i.returned_quantity > 0 && <span className="text-xs text-warning-foreground">{i.returned_quantity} retourné(s)</span>}
+                          {isAdmin && i.returned_quantity < i.quantity && <Button size="sm" variant="outline" className="h-7" disabled={ret.isPending} onClick={() => askReturn(i.id, i.product_name, i.quantity - i.returned_quantity)}>Retour</Button>}
+                        </span>
                       </div>
                     ))}
                     {s.is_credit && s.customers?.name && <p className="mt-2 text-muted-foreground">Vente à crédit — {s.customers.name}</p>}
