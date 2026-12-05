@@ -211,7 +211,7 @@ function Paywall({ isAdmin }: { isAdmin: boolean }) {
         <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-primary-soft text-primary"><Lock className="h-7 w-7" /></div>
         <h1 className="mt-5 text-2xl font-bold">Votre essai gratuit est terminé</h1>
         <p className="mt-2 text-muted-foreground">
-          Vos 37 jours d'essai sont écoulés. La caisse, les stocks et le carnet de crédits sont bloqués. Vos données sont conservées — abonnez-vous pour continuer.
+          Vos 30 jours d'essai sont écoulés. La caisse, les stocks et le carnet de crédits sont bloqués. Vos données sont conservées — abonnez-vous pour continuer.
         </p>
         {isAdmin ? (
           <div className="mt-6 space-y-3">

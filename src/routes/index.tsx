@@ -8,9 +8,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "GestiPro — La gestion simple pour commerçants" },
-      { name: "description", content: "Caisse, stocks et chiffre d'affaires du jour. Essai gratuit 37 jours." },
+      { name: "description", content: "Caisse, stocks et chiffre d'affaires du jour. Essai gratuit 30 jours." },
       { property: "og:title", content: "GestiPro — La gestion simple pour commerçants" },
-      { property: "og:description", content: "Caisse, stocks et chiffre d'affaires du jour. Essai gratuit 37 jours." },
+      { property: "og:description", content: "Caisse, stocks et chiffre d'affaires du jour. Essai gratuit 30 jours." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
