@@ -1,9 +1,19 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { matches } from "@/lib/stock";
+import { matches, levelOf, type StockLevel } from "@/lib/stock";
 import type { Tables } from "@/integrations/supabase/types";
 
 export const BASE_UNITS = ["pièce", "carton", "paquet", "kilogramme", "gramme", "litre", "mètre"];
+type StockItem = { stock: number; low_stock_threshold: number; is_archived: boolean };
+export function catalogStockState(product: StockItem & { id: string; has_variants: boolean }, variants: (StockItem & { product_id: string })[]) {
+  const items = product.is_archived ? [] : product.has_variants
+    ? variants.filter((v) => v.product_id === product.id && !v.is_archived)
+    : [product];
+  const out = items.filter((v) => levelOf(v) === 'out').length;
+  const low = items.filter((v) => levelOf(v) === 'low').length;
+  const level: StockLevel = out > 0 ? 'out' : low > 0 ? 'low' : 'ok';
+  return { out, low, level, needsRestock: out + low > 0 };
+}
 export const catalogOptionsQuery = (shop: string) => queryOptions({
   queryKey: ["catalog-options", shop],
   queryFn: async () => {
